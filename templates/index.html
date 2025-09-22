@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SmartAccess Login</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        .code-container { font-size: 3em; color: #4CAF50; font-weight: bold; }
+        .qr-container img { width: 250px; height: 250px; }
+    </style>
+</head>
+<body>
+    <h1>SmartAccess</h1>
+    <p>Scan the QR code below to log in.</p>
+    <div class="qr-container">
+        <img src="data:image/png;base64,{{ qr_code }}" alt="QR Code">
+    </div>
+    <p>On your phone, select the matching code:</p>
+    <div class="code-container">
+        {{ correct_code }}
+    </div>
+    <p>Both devices must be on the same Wi-Fi network.</p>
+
+    <script>
+        // Poll the server for login status
+        setInterval(function() {
+            fetch('/status')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.logged_in) {
+                        window.location.href = '/';
+                    }
+                });
+        }, 1000); // Check every 1 second
+    </script>
+</body>
+</html>

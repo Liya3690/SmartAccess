@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartAccess Phone Login</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+        .code-button {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 20px;
+            font-size: 2em;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Select the code matching the desktop screen:</h1>
+    <form action="/verify" method="post">
+        {% for code in phone_codes %}
+            <button type="submit" name="code" value="{{ code }}" class="code-button">{{ code }}</button>
+        {% endfor %}
+    </form>
+    <script>
+        // Heartbeat mechanism to prevent auto-logout
+        setInterval(function() {
+            fetch('/heartbeat').catch(err => {
+                console.log("Disconnected from server. Session might be over.");
+            });
+        }, 5000); // Send a heartbeat every 5 seconds
+    </script>
+</body>
+</html>
